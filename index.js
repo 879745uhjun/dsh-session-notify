@@ -1090,14 +1090,14 @@ export function apply(ctx, config, seams = {}) {
   // still keep the durable watch list and the turn trigger.
   ctx.inject(['webServer'], (scope) => {
     scope.effect(() => {
-      const removeWatches = scope.webServer.register({ kind: 'exact', path: ROUTE, handler: createRouteHandler(store, log) })
-      const removeEvents = scope.webServer.register({ kind: 'exact', path: EVENTS_ROUTE, handler: events.attach })
-      const removeTest = scope.webServer.register({ kind: 'exact', path: TEST_ROUTE, handler: createTestHandler(options, cards, log, resolveOpenUrl, resolveTheme) })
-      const removeOpen = scope.webServer.register({ kind: 'exact', path: OPEN_ROUTE, handler: createOpenHandler(events, store, log) })
-      const removeWatch = scope.webServer.register({ kind: 'exact', path: WATCH_ROUTE, handler: createWatchHandler(store, log, isKnownSession) })
-      const removeTheme = scope.webServer.register({ kind: 'exact', path: THEME_ROUTE, handler: createThemeHandler((theme) => { webTheme = theme }, log) })
-      const removeSettings = scope.webServer.register({ kind: 'exact', path: SETTINGS_ROUTE, handler: createSettingsHandler(store, log) })
-      const removeMode = scope.webServer.register({ kind: 'exact', path: MODE_ROUTE, handler: createModeHandler(store, log) })
+      const removeWatches = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: ROUTE, handler: createRouteHandler(store, log) })
+      const removeEvents = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: EVENTS_ROUTE, handler: events.attach })
+      const removeTest = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: TEST_ROUTE, handler: createTestHandler(options, cards, log, resolveOpenUrl, resolveTheme) })
+      const removeOpen = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: OPEN_ROUTE, handler: createOpenHandler(events, store, log) })
+      const removeWatch = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: WATCH_ROUTE, handler: createWatchHandler(store, log, isKnownSession) })
+      const removeTheme = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: THEME_ROUTE, handler: createThemeHandler((theme) => { webTheme = theme }, log) })
+      const removeSettings = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: SETTINGS_ROUTE, handler: createSettingsHandler(store, log) })
+      const removeMode = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: MODE_ROUTE, handler: createModeHandler(store, log) })
       return () => {
         removeMode()
         removeSettings()
